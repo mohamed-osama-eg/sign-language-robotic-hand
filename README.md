@@ -9,7 +9,7 @@ A voice-controlled robotic hand: a person speaks, Python processes the input, an
 ![System architecture](docs/system-architecture.svg)
 
 ## My contribution
-- Wrote Python code and developed a custom Python component.
+- Wrote the Python number-processing component.
 - Connected the Python project to the Arduino Uno to operate the hand.
 - Participated in assembling the robotic hand.
 - Helped troubleshoot and solve problems during assembly and integration.
@@ -19,13 +19,13 @@ The Arduino source is available at [arduino/robotic_hand.ino](arduino/robotic_ha
 
 The current sketch handles these preset commands: **A, B, C, D, NO, LOVE, QUESTION, LAUGH, 0, 1, OPEN, and CLOSE**.
 
-## Python code status
-The Python code shared so far is only a fragment. It includes Arabic number-text replacements for 1, 2, and 3 and prints a result label, but it does not include the complete voice-recognition flow or the serial-send code. I have not added it as a runnable Python file.
+## Python number-processing component
+The Python number-handling code I contributed is available at [python/number_commands.py](python/number_commands.py). It normalizes supported Arabic number words and numerals, then maps 1, 2, and 3 to the project’s command labels. I organized the supplied logic into a standalone helper that takes recognized text as input.
 
-There is also a command mismatch to resolve: the Python fragment creates labels such as “move the first servo,” while the Arduino sketch currently accepts the preset commands listed above. The complete Python code is needed to align the commands and document the working end-to-end flow accurately.
+This component does not capture speech or send data over Serial. Its labels, such as “move the first servo,” also differ from the commands currently handled by the Arduino sketch. The complete voice-recognition and Serial communication sections are still needed to align both sides and document the full working flow.
 
 ## Still to add
-- The complete Python program, including the actual voice-recognition and serial communication sections.
+- The remaining Python code for voice recognition and Serial communication.
 - Real project photos or a demo video.
 - The full wiring and power details.
 
