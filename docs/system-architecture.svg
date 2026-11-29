@@ -48,5 +48,5 @@
 <text x="68" y="516" font-family="Arial" font-size="18" font-weight="700" fill="#fff">Integration note</text>
 <circle cx="72" cy="551" r="5" fill="#45d7cb"/><text x="89" y="557" font-family="Arial" font-size="15" fill="#e8f2ff">Arduino sketch currently accepts: A, B, C, D, NO, LOVE, QUESTION, LAUGH, 0, 1, OPEN, CLOSE.</text>
 <circle cx="72" cy="584" r="5" fill="#45d7cb"/><text x="89" y="590" font-family="Arial" font-size="15" fill="#e8f2ff">The Python excerpt detects 1, 2, and 3 but does not show the Serial send code; both command lists still need alignment.</text>
-<text x="68" y="620" font-family="Arial" font-size="13" fill="#9fb8d8">No separate microphone module, sensors, or shoulder / elbow / wrist servos are shown because they are not supported by the submitted code.</text>
+<text x="68" y="620" font-family="Arial" font-size="13" fill="#9fb8d8">Diagram reflects the submitted sketch and project details; unverified hardware is not included.</text>
 </svg>
