@@ -1,19 +1,19 @@
-# Sign Language Communicating Robotic Hand
+# Speech-to-Sign Language Robotic Hand
 
 **Graduation project | Rated Excellent**
 
 ## Overview
-A robotic hand designed to communicate using sign language and support communication with deaf and hard-of-hearing people. The project combines Python code with Arduino to operate the hand.
+A robotic hand that converts spoken input into sign-language gestures: a person speaks, and the hand performs the corresponding sign. The system uses Python code connected to an Arduino Uno to operate the hand. It was designed to support communication with deaf and hard-of-hearing people.
 
 ## My contribution
 - Wrote Python code and developed a custom Python component.
-- Integrated the Python code with Arduino to operate the robotic hand.
+- Integrated the Python code with the Arduino Uno to operate the robotic hand.
 - Participated in assembling the hand.
-- Contributed to troubleshooting and solving issues during assembly and integration.
+- Helped troubleshoot and solve issues during assembly and integration.
 
 ## Technologies
 - Python
-- Arduino
+- Arduino Uno
 - Robotics
 
 ## Repository status
