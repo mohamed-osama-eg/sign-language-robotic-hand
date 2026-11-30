@@ -2,9 +2,9 @@
 
 **Graduation project | Project grade: Excellent**
 
-A prototype that recognizes a small set of spoken Egyptian Arabic commands with Python and sends matching serial commands to an Arduino Uno. The Arduino controls five servo motors inside the robotic hand to display preset finger poses.
+A prototype that recognizes a limited set of spoken Egyptian Arabic commands in Python and sends matching serial commands to an Arduino Uno. The Arduino controls five servos, mounted in the forearm, which pull tendons to move the robotic fingers.
 
-> **Scope:** This prototype supports the spoken digits 1, 2, and 3, plus open and close commands. It is not a general speech-to-sign-language translator and does not translate full sentences. The digit poses are prototype movements and should be checked with sign-language users before being presented as formal signs.
+> **Scope:** The Python voice controller supports the spoken digits 1, 2, and 3, plus open and close. The firmware retains additional preset commands from the project sketch, but the report does not provide a verified speech-to-gesture dictionary for them. This is not a general translator for full spoken sentences. The digit poses are prototype movements and should be checked with sign-language users before being presented as formal signs.
 
 ## System architecture
 
@@ -12,7 +12,8 @@ A prototype that recognizes a small set of spoken Egyptian Arabic commands with 
 flowchart LR
     A[Microphone] --> B[Python speech recognition and Arabic command mapping]
     B -->|USB Serial: 1, 2, 3, OPEN, CLOSE| C[Arduino Uno]
-    C -->|PWM pins D3, D5, D6, D9, D10| D[Five finger servos inside the robotic hand]
+    C -->|PWM pins D3, D5, D6, D9, D10| D[Five MG90S servos in forearm]
+    D -->|Nylon tendon lines| E[Robotic fingers]
 ```
 
 ## My contribution
@@ -24,12 +25,12 @@ flowchart LR
 
 ## Project files
 
-- [Arduino Uno firmware](arduino/robotic_hand.ino): five servos on D3, D5, D6, D9, and D10; serial speed 9600 baud.
-- [Python voice controller](python/voice_to_hand.py): Egyptian Arabic speech recognition, Arabic number normalization, serial port selection, and command/response handling.
-- [Python number helper](python/number_commands.py): number processing based on the contributed Python logic.
+- [Arduino Uno firmware](arduino/robotic_hand.ino): five servos on D3, D5, D6, D9, and D10; serial speed 9600 baud. It supports the preset commands A, B, C, D, NO, LOVE, QUESTION, LAUGH, 0–3, OPEN, and CLOSE.
+- [Python voice controller](python/voice_to_hand.py): Egyptian Arabic speech recognition, Arabic number normalization, serial port selection, and command/response handling. It sends 1, 2, 3, OPEN, or CLOSE.
+- [Python number helper](python/number_commands.py): normalizes the Arabic number words and returns the matching digit command.
 - [Python dependencies](requirements.txt).
 
-The commands understood by both sides are `1`, `2`, `3`, `OPEN`, `CLOSE`, and `0`. The Python program sends each command followed by a newline. The Arduino replies with `OK:<command>` or an error message.
+The Python program sends each command followed by a newline. The Arduino replies with `OK:<command>` or an error message.
 
 ## Setup
 
@@ -72,19 +73,20 @@ python python/voice_to_hand.py --port COM3
 
 Say **واحد**, **اتنين**, **تلاتة**, **افتح**, or **اقفل**. Say **خروج** or press Ctrl+C to stop.
 
-## Hardware notes
+## Hardware notes from the final report
 
-- The servo positions are set to 0° and 180° in the sketch. Calibrate those limits for the actual servos and mechanical linkage before use; reduce the range if a finger binds or a servo strains.
-- Power the servos from a suitable external supply for their current demand, not from the Uno 5V pin. Connect the servo supply ground and Arduino ground together. Verify the project's actual wiring before applying power.
-- The exact power supply, complete wiring diagram, and real demo video still need to be added when available.
+- The report identifies five MG90S micro servos, one per finger, mounted in the forearm. Nylon tendon lines pull the fingers, and the hand structure is described as 3D-printed PLA.
+- The report lists an external 5V DC supply with a total current of 2–3A for the servos. Check the actual servo labels and power supply rating before use; do not power the five servos from the Uno 5V pin. Connect the external supply ground and Arduino ground together.
+- The sketch uses nominal angles 0° (open), 90° (middle), and 180° (closed). Calibrate the open/closed limits to the actual tendons and servo direction before operating the assembled hand; reduce the range if a finger binds or a servo strains.
 
-## Current limitations
+## Current limitations and work still needed
 
 - Speech recognition is online and depends on network availability and Google's recognition service.
-- Only digits 1-3, OPEN, and CLOSE are mapped to movements in the Python controller.
+- The Python controller maps only digits 1-3 and open/close to voice commands. The Arduino's extra preset gestures need a verified spoken-command mapping before they can be triggered through this Python program.
 - The exact Arabic sign-language vocabulary and pose accuracy have not been validated in this repository.
-- The code is documented, but still needs to be compiled and tested with the physical arm and its actual servo calibration.
+- The source code still needs to be compiled and tested with the physical arm and its actual servo calibration.
+- A real project photo or demo video and a wiring diagram based on the actual build should be added when available.
 
 ## Technologies
 
-Python · Arduino Uno · C++ · Speech Recognition · Serial Communication · Servo Motors · Robotics
+Python · Arduino Uno · C++ · Speech Recognition · Serial Communication · MG90S Servo Motors · Robotics
