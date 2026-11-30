@@ -8,7 +8,12 @@ A prototype that recognizes a small set of spoken Egyptian Arabic commands with 
 
 ## System architecture
 
-![System architecture](docs/system-architecture.svg)
+```mermaid
+flowchart LR
+    A[Microphone] --> B[Python speech recognition and Arabic command mapping]
+    B -->|USB Serial: 1, 2, 3, OPEN, CLOSE| C[Arduino Uno]
+    C -->|PWM pins D3, D5, D6, D9, D10| D[Five finger servos inside the robotic hand]
+```
 
 ## My contribution
 
