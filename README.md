@@ -1,33 +1,85 @@
-# Speech-to-Sign Language Robotic Hand
+# Arabic Voice-Controlled Robotic Hand
 
-**Graduation project | Rated Excellent**
+**Graduation project | Project grade: Excellent**
 
-## Overview
-A voice-controlled robotic hand: a person speaks, Python processes the input, and the hand performs a corresponding preset gesture. The Arduino Uno sketch controls five finger servos mounted inside the arm.
+A prototype that recognizes a small set of spoken Egyptian Arabic commands with Python and sends matching serial commands to an Arduino Uno. The Arduino controls five servo motors inside the robotic hand to display preset finger poses.
+
+> **Scope:** This prototype supports the spoken digits 1, 2, and 3, plus open and close commands. It is not a general speech-to-sign-language translator and does not translate full sentences. The digit poses are prototype movements and should be checked with sign-language users before being presented as formal signs.
 
 ## System architecture
+
 ![System architecture](docs/system-architecture.svg)
 
 ## My contribution
-- Wrote the Python number-processing component.
-- Connected the Python project to the Arduino Uno to operate the hand.
+
+- Wrote the Python logic for recognizing and normalizing spoken Arabic numbers.
+- Contributed to the Arduino servo-control code and connecting the software commands to the hand.
 - Participated in assembling the robotic hand.
-- Helped troubleshoot and solve problems during assembly and integration.
+- Helped identify and solve problems during assembly and integration.
 
-## Arduino sketch
-The Arduino source is available at [arduino/robotic_hand.ino](arduino/robotic_hand.ino). It uses the Servo library, reads newline-terminated serial commands at 9600 baud, and controls five servos on pins D3, D5, D6, D9, and D10.
+## Project files
 
-The current sketch handles these preset commands: **A, B, C, D, NO, LOVE, QUESTION, LAUGH, 0, 1, OPEN, and CLOSE**.
+- [Arduino Uno firmware](arduino/robotic_hand.ino): five servos on D3, D5, D6, D9, and D10; serial speed 9600 baud.
+- [Python voice controller](python/voice_to_hand.py): Egyptian Arabic speech recognition, Arabic number normalization, serial port selection, and command/response handling.
+- [Python number helper](python/number_commands.py): number processing based on the contributed Python logic.
+- [Python dependencies](requirements.txt).
 
-## Python number-processing component
-The Python number-handling code I contributed is available at [python/number_commands.py](python/number_commands.py). It normalizes supported Arabic number words and numerals, then maps 1, 2, and 3 to the project’s command labels. I organized the supplied logic into a standalone helper that takes recognized text as input.
+The commands understood by both sides are `1`, `2`, `3`, `OPEN`, `CLOSE`, and `0`. The Python program sends each command followed by a newline. The Arduino replies with `OK:<command>` or an error message.
 
-This component does not capture speech or send data over Serial. Its labels, such as “move the first servo,” also differ from the commands currently handled by the Arduino sketch. The complete voice-recognition and Serial communication sections are still needed to align both sides and document the full working flow.
+## Setup
 
-## Still to add
-- The remaining Python code for voice recognition and Serial communication.
-- Real project photos or a demo video.
-- The full wiring and power details.
+### 1. Upload the Arduino sketch
+
+1. Open `arduino/robotic_hand.ino` in the Arduino IDE.
+2. Select **Arduino Uno** and the correct USB/COM port.
+3. Upload the sketch. Close the Arduino Serial Monitor before running Python; only one program can use the serial port at a time.
+
+### 2. Install Python dependencies
+
+Use Python 3.10 or newer. From the repository folder, run:
+
+```bash
+python -m venv .venv
+```
+
+On Windows, activate the environment with:
+
+```powershell
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+The voice recognizer uses Google's speech-recognition service and needs an internet connection and a working microphone.
+
+### 3. Run voice control
+
+First list available serial ports:
+
+```bash
+python python/voice_to_hand.py --list-ports
+```
+
+Then replace `COM3` with the Arduino's port:
+
+```bash
+python python/voice_to_hand.py --port COM3
+```
+
+Say **واحد**, **اتنين**, **تلاتة**, **افتح**, or **اقفل**. Say **خروج** or press Ctrl+C to stop.
+
+## Hardware notes
+
+- The servo positions are set to 0° and 180° in the sketch. Calibrate those limits for the actual servos and mechanical linkage before use; reduce the range if a finger binds or a servo strains.
+- Power the servos from a suitable external supply for their current demand, not from the Uno 5V pin. Connect the servo supply ground and Arduino ground together. Verify the project's actual wiring before applying power.
+- The exact power supply, complete wiring diagram, and real demo video still need to be added when available.
+
+## Current limitations
+
+- Speech recognition is online and depends on network availability and Google's recognition service.
+- Only digits 1-3, OPEN, and CLOSE are mapped to movements in the Python controller.
+- The exact Arabic sign-language vocabulary and pose accuracy have not been validated in this repository.
+- The code is documented, but still needs to be compiled and tested with the physical arm and its actual servo calibration.
 
 ## Technologies
-Python · Arduino Uno · Servo motors · Robotics
+
+Python · Arduino Uno · C++ · Speech Recognition · Serial Communication · Servo Motors · Robotics
