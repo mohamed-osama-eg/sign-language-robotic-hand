@@ -1,38 +1,42 @@
-"""Number-command logic from the project's Python voice-processing code.
-
-This module receives already-recognized text. It does not capture audio or send
-commands over Serial; those parts are not included in the supplied excerpt.
-"""
-
+"""Normalize the supported spoken Arabic digits used by the hand prototype."""
 import re
 
-_REPLACEMENTS = (
-    ("الرقم هو واحد", "1"), ("رقم واحد", "1"), ("الرقم واحد", "1"), ("واحد", "1"), ("١", "1"),
-    ("الرقم هو اتنين", "2"), ("الرقم هو اثنين", "2"), ("رقم اتنين", "2"), ("رقم اثنين", "2"),
-    ("الرقم اتنين", "2"), ("الرقم اثنين", "2"), ("اتنين", "2"), ("اثنين", "2"), ("٢", "2"),
-    ("الرقم هو تلاتة", "3"), ("الرقم هو ثلاثة", "3"), ("رقم تلاتة", "3"), ("رقم ثلاثة", "3"),
-    ("الرقم تلاتة", "3"), ("الرقم ثلاثة", "3"), ("تلاتة", "3"), ("ثلاثة", "3"), ("٣", "3"),
-    ("الرقم هو 1", "1"), ("الرقم هو 2", "2"), ("الرقم هو 3", "3"),
-)
-
-_NUMBER_COMMANDS = {
-    "1": "move the first servo",
-    "2": "move the second servo",
-    "3": "move the third servo",
+_REPLACEMENTS = {
+    "1": ("الرقم هو واحد", "الرقم هو 1", "رقم واحد", "الرقم واحد", "واحدة", "واحد", "١", "1"),
+    "2": ("الرقم هو اتنين", "الرقم هو اثنين", "الرقم هو 2", "رقم اتنين", "رقم اثنين", "الرقم اتنين", "الرقم اثنين", "اتنين", "اثنين", "إثنين", "٢", "2"),
+    "3": ("الرقم هو تلاتة", "الرقم هو ثلاثة", "الرقم هو 3", "رقم تلاتة", "رقم ثلاثة", "الرقم تلاتة", "الرقم ثلاثة", "تلاتة", "ثلاثة", "٣", "3"),
 }
 
 
+def _clean_text(text: str) -> str:
+    text = text.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+    text = text.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا")
+    text = re.sub(r"[،؛,.!?؟:]+", " ", text.lower())
+    return " ".join(text.split())
+
+
 def normalize_number_text(text: str) -> str:
-    """Convert supported Arabic number words and numerals into 1, 2, or 3."""
-    for source, number in _REPLACEMENTS:
-        text = text.replace(source, number)
-    return text
+    """Replace supported Arabic number words with the matching ASCII digit."""
+    normalized = _clean_text(text)
+    replacements = sorted(
+        ((phrase, number) for number, phrases in _REPLACEMENTS.items() for phrase in phrases),
+        key=lambda item: len(item[0]),
+        reverse=True,
+    )
+    for phrase, number in replacements:
+        normalized = re.sub(
+            rf"(?<!\w){re.escape(_clean_text(phrase))}(?!\w)",
+            number,
+            normalized,
+            flags=re.UNICODE,
+        )
+    return normalized
 
 
 def detect_number_command(text: str) -> str | None:
-    """Return the project's printed command label for the first matching number."""
+    """Return '1', '2', or '3' for a supported spoken number; otherwise None."""
     normalized = normalize_number_text(text)
-    for number, command in _NUMBER_COMMANDS.items():
-        if re.search(rf"(?<![0-9٠-٩]){number}(?![0-9٠-٩])", normalized):
-            return command
+    for number in ("1", "2", "3"):
+        if re.search(rf"(?<!\w){number}(?!\w)", normalized, flags=re.UNICODE):
+            return number
     return None
