@@ -6,6 +6,16 @@ A prototype that recognizes a limited set of spoken Egyptian Arabic commands in 
 
 > **Scope:** The Python voice controller supports the spoken digits 1, 2, and 3, plus open and close. The firmware retains additional preset commands from the project sketch, but the report does not provide a verified speech-to-gesture dictionary for them. This is not a general translator for full spoken sentences. The digit poses are prototype movements and should be checked with sign-language users before being presented as formal signs.
 
+## Robotic Hand – Graduation Project Showcase
+
+<img src="https://github.com/user-attachments/assets/b42106e7-042d-4920-b4e6-1ef25a3175a3" alt="Original photograph of the assembled robotic hand, forearm, and exposed wiring" width="303" />
+
+*Original photograph of the graduation team’s assembled prototype.*
+
+> This edited showcase includes illustrative AI-assisted animations. The animated hand movements do not represent recorded movement of the physical prototype.
+
+https://github.com/user-attachments/assets/efc514c8-e682-4760-a8d4-4f6a13fa429b
+
 ## How it works
 
 ```mermaid
@@ -89,7 +99,7 @@ Say **واحد**, **اتنين**, **تلاتة**, **افتح**, or **اقفل**.
 - The Python controller maps only digits 1-3 and open/close to voice commands. The Arduino's extra preset gestures need a verified spoken-command mapping before they can be triggered through this Python program.
 - The exact Arabic sign-language vocabulary and pose accuracy have not been validated in this repository.
 - The source code still needs to be compiled and tested with the physical arm and its actual servo calibration.
-- A real project photo or demo video and a wiring diagram based on the actual build should be added when available.
+- A recording of the physical hand in motion and a wiring diagram based on the actual build would help document the prototype.
 
 ## Technologies
 
