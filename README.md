@@ -1,12 +1,12 @@
 # Arabic Voice-Controlled Robotic Hand
 
-**Graduation project | Project grade: Excellent**
+**Team graduation project | Project grade: Excellent**
 
 A prototype that recognizes a limited set of spoken Egyptian Arabic commands in Python and sends matching serial commands to an Arduino Uno. The Arduino controls five servos, mounted in the forearm, which pull tendons to move the robotic fingers.
 
 > **Scope:** The Python voice controller supports the spoken digits 1, 2, and 3, plus open and close. The firmware retains additional preset commands from the project sketch, but the report does not provide a verified speech-to-gesture dictionary for them. This is not a general translator for full spoken sentences. The digit poses are prototype movements and should be checked with sign-language users before being presented as formal signs.
 
-## System architecture
+## How it works
 
 ```mermaid
 flowchart LR
@@ -16,12 +16,16 @@ flowchart LR
     D -->|Nylon tendon lines| E[Robotic fingers]
 ```
 
-## My contribution
+## Team project and individual contributions
 
-- Wrote the Python logic for recognizing and normalizing spoken Arabic numbers.
-- Contributed to the Arduino servo-control code and connecting the software commands to the hand.
-- Participated in assembling the robotic hand.
-- Helped identify and solve problems during assembly and integration.
+Our graduation team developed the robotic hand prototype together. The project received an **Excellent** grade at the Higher Institute of Engineering and Technology in the Fifth Settlement, Cairo, Egypt.
+
+### Mohamed Osama’s contributions
+
+- Contributed to multiple parts of the Python code for Arabic speech recognition and command processing.
+- Contributed to Arduino Uno servo-control programming.
+- Helped integrate the Python software with the robotic hand hardware.
+- Helped assemble and test the prototype and worked with teammates to identify and resolve operational problems.
 
 ## Project files
 
